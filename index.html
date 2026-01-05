@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskMaster Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="background-gradient"></div>
+
+    <div class="app-container">
+      <header>
+        <div class="logo">
+          <i class="fa-solid fa-layer-group"></i>
+          <h1>TaskMaster</h1>
+        </div>
+        <div class="header-controls">
+          <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <div class="user-profile">
+            <img
+              src="https://ui-avatars.com/api/?name=User&background=random"
+              alt="User"
+            />
+          </div>
+        </div>
+      </header>
+
+      <section class="stats-container">
+        <div class="stat-card">
+          <div class="stat-info">
+            <span class="stat-number" id="total-tasks">0</span>
+            <span class="stat-label">Total Tasks</span>
+          </div>
+          <div class="stat-icon custom-blue">
+            <i class="fa-solid fa-list-check"></i>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info">
+            <span class="stat-number" id="completed-tasks">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+          <div class="stat-icon custom-green">
+            <i class="fa-solid fa-check-double"></i>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-info">
+            <span class="stat-number" id="pending-tasks">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+          <div class="stat-icon custom-orange">
+            <i class="fa-solid fa-hourglass-start"></i>
+          </div>
+        </div>
+      </section>
+
+      <main>
+        <div class="input-section glass-panel">
+          <div class="input-group">
+            <input
+              type="text"
+              id="task-input"
+              placeholder="What needs to be done?"
+              autocomplete="off"
+            />
+            <button id="add-btn" class="primary-btn">
+              <i class="fa-solid fa-plus"></i> Add
+            </button>
+          </div>
+          <div class="options-group">
+            <div class="select-wrapper">
+              <i class="fa-solid fa-tag"></i>
+              <select id="category-select">
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Health">Health</option>
+              </select>
+            </div>
+            <div class="select-wrapper">
+              <i class="fa-solid fa-flag"></i>
+              <select id="priority-select">
+                <option value="Low">Low Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="High">High Priority</option>
+              </select>
+            </div>
+            <div class="date-wrapper">
+              <i class="fa-regular fa-calendar"></i>
+              <input type="date" id="date-input" />
+            </div>
+          </div>
+        </div>
+
+        <div class="tasks-monitor glass-panel">
+          <div class="filter-tabs">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">
+              Completed
+            </button>
+          </div>
+
+          <ul id="task-list" class="task-list">
+            <!-- Tasks will be injected here -->
+            <div class="empty-state">
+              <i class="fa-solid fa-clipboard-list"></i>
+              <p>No tasks found. Start by adding one!</p>
+            </div>
+          </ul>
+        </div>
+      </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+      <div class="modal-content glass-panel">
+        <div class="modal-header">
+          <h2>Edit Task</h2>
+          <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="edit-task-id" />
+          <label>Task Name</label>
+          <input type="text" id="edit-task-text" />
+
+          <div class="modal-row">
+            <div>
+              <label>Category</label>
+              <select id="edit-category">
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Health">Health</option>
+              </select>
+            </div>
+            <div>
+              <label>Priority</label>
+              <select id="edit-priority">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+              </select>
+            </div>
+          </div>
+          <label>Due Date</label>
+          <input type="date" id="edit-date" />
+
+          <div class="modal-actions">
+            <button id="save-edit-btn" class="primary-btn">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
