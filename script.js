@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // DOM Elements
   const taskInput = document.getElementById("task-input");
   const categorySelect = document.getElementById("category-select");
+  const typeSelect = document.getElementById("type-select");
   const prioritySelect = document.getElementById("priority-select");
   const dateInput = document.getElementById("date-input");
   const addBtn = document.getElementById("add-btn");
@@ -19,6 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const editIdInput = document.getElementById("edit-task-id");
   const editText = document.getElementById("edit-task-text");
   const editCategory = document.getElementById("edit-category");
+  const editType = document.getElementById("edit-type");
   const editPriority = document.getElementById("edit-priority");
   const editDate = document.getElementById("edit-date");
 
@@ -66,6 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
       id: Date.now(),
       text: text,
       category: categorySelect.value,
+      type: typeSelect.value,
       priority: prioritySelect.value,
       date: dateInput.value,
       completed: false,
@@ -108,6 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
       editIdInput.value = task.id;
       editText.value = task.text;
       editCategory.value = task.category;
+      editType.value = task.type || "Task";
       editPriority.value = task.priority;
       editDate.value = task.date;
 
@@ -122,6 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (task && editText.value.trim()) {
       task.text = editText.value.trim();
       task.category = editCategory.value;
+      task.type = editType.value;
       task.priority = editPriority.value;
       task.date = editDate.value;
 
@@ -191,6 +196,9 @@ document.addEventListener("DOMContentLoaded", () => {
                             <span class="tag tag-${task.category.toLowerCase()}">${
         task.category
       }</span>
+                            <span class="type-badge"><i class="${getTypeIcon(
+                              task.type
+                            )}"></i> ${task.type || "Task"}</span>
                             <span class="priority-indicator priority-${task.priority.toLowerCase()}" title="${
         task.priority
       }"></span>
@@ -223,6 +231,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const div = document.createElement("div");
     div.textContent = text;
     return div.innerHTML;
+  }
+
+  function getTypeIcon(type) {
+    switch (type) {
+      case "Event":
+        return "fa-solid fa-calendar-day";
+      case "Reminder":
+        return "fa-solid fa-bell";
+      case "Goal":
+        return "fa-solid fa-bullseye";
+      default:
+        return "fa-solid fa-check-circle";
+    }
   }
 
   // Event Listeners

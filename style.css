@@ -480,6 +480,27 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   color: #f59e0b;
 }
 
+.type-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+}
+
+[data-theme="light"] .type-badge {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.type-badge i {
+  font-size: 0.7rem;
+  color: var(--primary-color);
+}
+
 .priority-indicator {
   display: inline-block;
   width: 8px;
